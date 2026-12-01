@@ -182,12 +182,8 @@ function Formulario() {
     const outra = TURMAS.find((t) => !lotada(t.id));
     if (outra) setTurma(outra.id);
   }, [vagas]); // eslint-disable-line react-hooks/exhaustive-deps
-  const avisoVagas = (t) => {
-    const v = vagas?.[t];
-    if (!vagas) return null;
-    if (!v || v.restantes <= 0) return 'Turma esgotada';
-    return v.restantes <= 10 ? `Últimas ${v.restantes} ${v.restantes === 1 ? 'vaga' : 'vagas'}` : `${v.restantes} vagas`;
-  };
+  // A contagem de vagas restantes não aparece na tela. O aviso só surge quando a turma esgotou.
+  const avisoVagas = (t) => (lotada(t) ? 'Turma esgotada' : null);
 
   const total = (euVou ? 1 : 0) + pessoas.length;
 
