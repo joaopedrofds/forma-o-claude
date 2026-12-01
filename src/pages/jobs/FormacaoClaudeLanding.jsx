@@ -182,12 +182,6 @@ function Formulario() {
     const outra = TURMAS.find((t) => !lotada(t.id));
     if (outra) setTurma(outra.id);
   }, [vagas]); // eslint-disable-line react-hooks/exhaustive-deps
-  const avisoVagas = (t) => {
-    const v = vagas?.[t];
-    if (!vagas) return null;
-    if (!v || v.restantes <= 0) return 'Turma esgotada';
-    return v.restantes <= 10 ? `Últimas ${v.restantes} ${v.restantes === 1 ? 'vaga' : 'vagas'}` : `${v.restantes} vagas`;
-  };
 
   const total = (euVou ? 1 : 0) + pessoas.length;
 
@@ -281,9 +275,7 @@ function Formulario() {
               <label className="radio" key={t.id} style={lotada(t.id) ? { opacity: 0.5, cursor: 'not-allowed' } : undefined}>
                 <input type="radio" name="turma" value={t.id} checked={turma === t.id} disabled={lotada(t.id)} onChange={() => setTurma(t.id)} />
                 <div>
-                  <b>{t.id}</b><span>{t.curto} · 19h às 21h30</span>
-                  {avisoVagas(t.id) && <span style={{ display: 'block', marginTop: 6, fontWeight: 700, color: lotada(t.id) ? '#F79A84' : 'var(--violet)' }}>{avisoVagas(t.id)}</span>}
-                </div>
+                  <b>{t.id}</b><span>{t.curto} · 19h às 21h30</span>                </div>
               </label>
             ))}
           </div>
@@ -304,7 +296,7 @@ function Formulario() {
                   <label className="f">Turma
                     <select value={p.turma} onChange={(e) => campoPessoa(p.id, 'turma', e.target.value)}>
                       <option value="mesma">Mesma turma que a minha</option>
-                      {TURMAS.map((t) => <option key={t.id} value={t.id} disabled={lotada(t.id)}>{t.id} · {t.curto}{lotada(t.id) ? ' (esgotada)' : ''}</option>)}
+                      {TURMAS.map((t) => <option key={t.id} value={t.id} disabled={lotada(t.id)}>{t.id} · {t.curto}</option>)}
                     </select>
                   </label>
                 </div>
